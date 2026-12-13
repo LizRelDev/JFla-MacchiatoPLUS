@@ -22,10 +22,14 @@ ZIP_DIR=$KERNEL_DIR/AnyKernel3
 CONFIG=onc_defconfig
 CROSS_COMPILE="aarch64-linux-android-"
 CROSS_COMPILE_ARM32="arm-linux-androideabi-"
-PATH=:"${KERNEL_DIR}/clang-gengkapak/bin:${PATH}:${KERNEL_DIR}/stock/bin:${PATH}:${KERNEL_DIR}/stock_32/bin:${PATH}"
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${HOME}/newbin:${KERNEL_DIR}/proton-clang/bin:${KERNEL_DIR}/stock/bin:${KERNEL_DIR}/stock_32/bin"
 
 # Export
 export ARCH=arm64
+export HOSTCC="gcc -B/usr/bin/"
+export HOSTCXX="g++ -B/usr/bin/"
+export HOSTLD="/usr/bin/ld"
+export HOSTAR="/usr/bin/ar"
 export CROSS_COMPILE
 export CROSS_COMPILE_ARM32
 
@@ -35,8 +39,10 @@ make O=out $CONFIG
 make -j$(nproc --all) O=out \
                       ARCH=arm64 \
                       CC=clang \
-CLANG_TRIPLE=aarch64-linux-gnu- \
-CROSS_COMPILE=aarch64-linux-android-
+KCFLAGS="-Wno-error=strict-prototypes -Wno-strict-prototypes -Wno-error=enum-conversion -Wno-enum-conversion -Wno-error=implicit-function-declaration" \
+                      CLANG_TRIPLE=aarch64-linux-gnu- \
+CROSS_COMPILE=aarch64-linux-android- \
+                      CROSS_COMPILE_ARM32=arm-linux-androideabi-
 
 if ! [ -a $KERN_IMG ]; then
     echo "Build error!"
@@ -77,21 +83,18 @@ cd $KERNEL_DIR/AnyKernel3
 mv "$(echo JFla-MacchiatoPLUS+*.zip)" "$KERNEL_DIR"
 cd $KERNEL_DIR
 
-# Get Telegram Script
-wget https://raw.githubusercontent.com/Risti699/Magic-Script/main/telegram
-chmod +x telegram
 
-# Add New Variable
-# DISABLED - pakai identity di atas: KBUILD_BUILD_TIMESTAMP=$(date)
-# DISABLED - pakai identity di atas: export KBUILD_BUILD_TIMESTAMP
-CPU=$(lscpu | sed -nr '/Model name/ s/.*:\s*(.*) @ .*/\1/p')
-HEAD_COMMIT="$(git rev-parse HEAD)"
-GITHUB_URL="https://github.com/LizRelDev/JFla-MacchiatoPLUS/tree/JFla-MacchiatoPLUS+/commits/"
-COMMIT=$(git log --pretty=format:'%h: %s' -1)
-
-# Get Script Source
-./telegram -f "$(echo -e JFla-MacchiatoPLUS+*.zip)" "$(echo ___  [*BUILDING*] ___  ️$'\n' HEAD MESSAGE:$'\n' $COMMIT $'\n' COMMIT URL: $'\n' ${GITHUB_URL}${HEAD_COMMIT} $'\n' DATE: $'\n' $KBUILD_BUILD_TIMESTAMP $'\n' BUILD USING: $'\n' $CPU $'\n' CC AUTHOR: $'\n' @kaguyaasama $'\n' DURATION: $'\n' $DURATION Seconds $'\n' ___  [*COMPLETE*] ___  )"
-rm "$(echo JFla-MacchiatoPLUS+*.zip)"
-rm telegram
+# --- PUSH TO BOT VIA CURL ---
+COMMIT=$(git log --pretty=format:"%h: %s" -1)
+DURATION=${DURATION:-0}
+echo "(i) Pushing ZIP to Telegram Bot..."
+ZIP_FILE=$(ls -t JFla-MacchiatoPLUS+*.zip | head -n 1)
+if [ -n "$ZIP_FILE" ] && [ -f "$ZIP_FILE" ]; then
+  curl -s -F chat_id="$CHAT_ID" -F document=@"$ZIP_FILE" -F caption="[*BUILDING*] JFla-MacchiatoPLUS+ | $COMMIT | $KBUILD_BUILD_TIMESTAMP | Duration: ${DURATION}s | By @LizRelDev & @Kaguyaasama" "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" | head -c 500
+  echo ""
+  echo "(i) ZIP tetap disimpan di: $PWD/$ZIP_FILE - TIDAK DIHAPUS"
+else
+  echo "(!) ZIP tidak ketemu, skip push Telegram"
+fi
 echo -e "\n(!) Done Push to Telegram"
 # Build end
