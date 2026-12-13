@@ -133,3 +133,10 @@ stock_32
 out
 net/wireguard/
 testing.log
+testing.log
+proton-clang/
+build.log
+*.bak2
+*.zip
+AnyKernel3/Image
+AnyKernel3/zImage
