@@ -3,7 +3,7 @@
 properties() { '
 kernel.string=JFla_Macchiato+ by LizRelDev
 do.devicecheck=1
-do.modules=0
+do.modules=1
 do.cleanup=1
 do.cleanupdmg=0
 device.name1=onclite
