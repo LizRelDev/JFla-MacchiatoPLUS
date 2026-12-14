@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # --- BUILD IDENTITY - Versi B JFla-MacchiatoPLUS+ ---
-export KBUILD_BUILD_USER="LizRelDev&Kaguyaasama"
-export KBUILD_BUILD_HOST="By_GengKapak"
+export KBUILD_BUILD_USER="LizRelDev X kaguyaasama "
+export KBUILD_BUILD_HOST="GengKapak"
 export KBUILD_BUILD_TIMESTAMP=$(date -u "+%a %b %d %H:%M:%S UTC %Y")
 
 # SPDX-License-Identifier: GPL-3.0-or-later
@@ -22,7 +22,7 @@ ZIP_DIR=$KERNEL_DIR/AnyKernel3
 CONFIG=onc_defconfig
 CROSS_COMPILE="aarch64-linux-android-"
 CROSS_COMPILE_ARM32="arm-linux-androideabi-"
-PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${HOME}/newbin:${KERNEL_DIR}/proton-clang/bin:${KERNEL_DIR}/stock/bin:${KERNEL_DIR}/stock_32/bin"
+PATH="${KERNEL_DIR}/clang/bin:${HOME}/newbin:${KERNEL_DIR}/stock/bin:${KERNEL_DIR}/stock_32/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 # Export
 export ARCH=arm64
