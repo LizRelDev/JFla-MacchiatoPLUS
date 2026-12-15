@@ -78,8 +78,8 @@ if [ -f "$KERNEL_DIR/out/arch/arm64/boot/dtbo.img" ]; then
 fi
 # AnyKernel3 tidak punya Makefile, jadi zip dibuat langsung dengan `zip`.
 # Struktur wajib: anykernel.sh, tools/, META-INF/ ada di root zip.
-ZIP_NAME="JFla-MacchiatoPLUS+$(date +%Y%m%d-%H%M).zip"
-rm -f "$ZIP_DIR"/JFla-MacchiatoPLUS+*.zip
+ZIP_NAME="JFla-MacchiatoPLUS-Onclite-$(date +%Y%m%d).zip"
+rm -f "$ZIP_DIR"/JFla-MacchiatoPLUS-Onclite-*.zip
 zip -r9 "$ZIP_NAME" * -x "*.zip" -x ".git/*" -x "README.md" >/dev/null
 if ! unzip -t "$ZIP_NAME" >/dev/null; then
     echo "Zip test failed!"
@@ -101,7 +101,7 @@ cd $KERNEL_DIR
 COMMIT=$(git log --pretty=format:"%h: %s" -1)
 DURATION=${DURATION:-0}
 echo "(i) Pushing ZIP to Telegram Bot..."
-ZIP_FILE=$(ls -t JFla-MacchiatoPLUS+*.zip | head -n 1)
+ZIP_FILE=$(ls -t JFla-MacchiatoPLUS-Onclite-*.zip | head -n 1)
 if [ -n "$ZIP_FILE" ] && [ -f "$ZIP_FILE" ]; then
   curl -s -F chat_id="$CHAT_ID" -F document=@"$ZIP_FILE" -F caption="[*BUILDING*] JFla-MacchiatoPLUS+ | $COMMIT | $KBUILD_BUILD_TIMESTAMP | Duration: ${DURATION}s | By @LizRelDev & @Kaguyaasama" "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" | head -c 500
   echo ""
