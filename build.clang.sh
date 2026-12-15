@@ -78,7 +78,7 @@ if [ -f "$KERNEL_DIR/out/arch/arm64/boot/dtbo.img" ]; then
 fi
 # AnyKernel3 tidak punya Makefile, jadi zip dibuat langsung dengan `zip`.
 # Struktur wajib: anykernel.sh, tools/, META-INF/ ada di root zip.
-ZIP_NAME="JFla-MacchiatoPLUS-Onclite-$(date +%Y%m%d).zip"
+ZIP_NAME="JFla-MacchiatoPLUS-Onclite-$(date +%Y%m%d-%H%M).zip"
 rm -f "$ZIP_DIR"/JFla-MacchiatoPLUS-Onclite-*.zip
 zip -r9 "$ZIP_NAME" * -x "*.zip" -x ".git/*" -x "README.md" >/dev/null
 if ! unzip -t "$ZIP_NAME" >/dev/null; then
