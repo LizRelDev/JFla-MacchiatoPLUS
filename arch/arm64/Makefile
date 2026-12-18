@@ -11,6 +11,8 @@
 # Copyright (C) 1995-2001 by Russell King
 
 LDFLAGS_vmlinux	:=--no-undefined -X
+# binutils 2.39+ warns about RWX LOAD segments; silence it if the linker supports the flag
+LDFLAGS_vmlinux	+= $(call ld-option, --no-warn-rwx-segments)
 CPPFLAGS_vmlinux.lds = -DTEXT_OFFSET=$(TEXT_OFFSET)
 GZFLAGS		:=-9
 
